@@ -1,1 +1,17 @@
-Chicago Crime analysis
+Detect anomalies using standard deviation
+WITH monthly_crime AS (
+    SELECT
+        YEAR(date) AS yr,
+        MONTH(date) AS mn,
+        COUNT(*) AS total_crimes
+    FROM chicago_crime
+    GROUP BY YEAR(date), MONTH(date)
+)
+SELECT *
+FROM monthly_crime
+WHERE total_crimes >
+(
+    SELECT AVG(total_crimes)
+           + 2 * STDDEV(total_crimes)
+    FROM monthly_crime
+); 
